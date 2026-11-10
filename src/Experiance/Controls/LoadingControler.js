@@ -31,7 +31,7 @@ export default class LoadingManager{
                 this.loOutroTl.to( loadSvg.querySelectorAll('.path'), { drawSVG: '0 0', duration: .8})
                 
                 this.loOutroTl.to( loadSvg, { opacity: 0, display: `none` })
-                this.loOutroTl.to( loadInfo, { x: `310px`, display: `none` }) 
+                this.loOutroTl.to( loadInfo, { clipPath: `polygon(100% 0, 100% 0, 100% 100%, 100% 100%)`, display: `none` }) 
                 this.loOutroTl.to( '.loader-cont', { display: `none`, duration: .01 })                 
                 this.loOutroTl.to( this.overlayMaterial.uniforms.uAlpha, { duration: 3, value: .0, delay: 1, ease: 'expo.out', onComplete: () =>{ 
                     this.overlay.destroy(); gsap.to('canvas', {zIndex: 2} ); 
@@ -101,7 +101,7 @@ export default class LoadingManager{
                 console.log('Loading has started!');
 
                 gsap.to('.down-push', { y: '38px', x: '20px', })
-                gsap.to( loadInfo, { x: 0, duration: .8, delay: 2., ease: `power4.out`})
+                gsap.to( loadInfo, { clipPath: `polygon(0 0, 100% 0, 100% 100%, 0 100%)`, duration: .8, delay: 2., ease: `power4.out`})
 
 
                 const loEl = gsap.utils.toArray('.path')

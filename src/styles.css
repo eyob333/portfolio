@@ -149,7 +149,6 @@ p {
 /* lading configurations */
 
 .loader {    
-
   position: absolute;
   z-index: 4;
   top: 50%;
@@ -197,8 +196,7 @@ p {
   grid-template-columns: 100%;
   grid-template-rows: 98% 2%;
   align-items: center;
-
-  transform: translateX(310px);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
  
   .loder-text{
     width: 100%;
@@ -259,18 +257,18 @@ p {
     top: 0;
     left: 0;
     width: 100vw;
-    min-height: 100dvh;
+    min-height: 100svh;
     height: auto;
     pointer-events: none; /* Allows clicks to pass through when hidden */
-    z-index: 9;
-    background: rgba(255, 255, 255, 0.18);
+    z-index: 4;
+    background: rgba(48, 40, 40, 0.921);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     backdrop-filter: blur(2.4px);
     -webkit-backdrop-filter: blur(2.4px);
     will-change: clip-path, opacity;
     transform: translateZ(0);
     contain: layout style paint;
-    display: none !important; 
+    display: none; 
 }
 
 .lil-gui, 

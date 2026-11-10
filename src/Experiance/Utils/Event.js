@@ -29,7 +29,6 @@ export default class Event {
 	}
 
 
-
 	setCursor() {
 		//mouse move
 		const cursor = document.querySelector('.custom-cursor');
@@ -90,47 +89,30 @@ export default class Event {
 				zIndex: 9
 			});
 		}
+		const transOver = document.querySelector('.transition-overlay')
 
-
-		gsap.set('.transition-overlay', {
-			clipPath: `circle(0% at  50% 50%)`,
-			transformOrigin: 'center'
-		});
+		gsap.set(transOver, {clipPath: `circle(0% at  50% 50%)`, transformOrigin: 'center' });
 
 		element.addEventListener('click', (e) => {
 			console.log("yo")
-			console.log(element)
-			snapElementToTarget(te, element)
+			
+			gsap.to( transOver, { display:`block`}) 
+			snapElementToTarget(transOver, element)
 
-			gsap.to('.transition-overlay', {
+			gsap.to(transOver, {
 				clipPath: `circle(50% at 50% 50%)`,
 				duration: 2.2,
 				ease: 'power2.inOut',
 				scale: 53,
 				duration: 2.2,
-				onStart: ()=>{
-					gsap.set('.transition-overlay', {autoAlpha:1
-					})
-				},
-				onComplete: () => {
-					gsap.to('.transition-overlay', {
-						clipPath: `circle(0% at  50% 50%)`,
-						scale: 1,
-						duration: 2,
-						onComplete: ()=>{
-							gsap.set('.transition-overlay', {autoAlpha: 0})
-						},
-						
-					});
+				onStart: ()=>{ gsap.set(transOver, {autoAlpha:1 }) },
+				onComplete: () => { gsap.to(transOver, { keyframes: [ {clipPath: `circle(0% at  50% 50%)`, scale: 1, duration: 2,}, {autoAlpha: 0, display:`none`} ] });
 
 				}
 
 			});
 
-			gsap.to(element, {
-				rotate: '+=180deg',
-
-			})
+			gsap.to(element, { rotate: '+=180deg', overwrite: true })
 
 		})
 

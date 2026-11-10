@@ -113,7 +113,6 @@ export default class Animation {
             const k = s1.classList.value.split(' ').at(-1) == 'ks';
 
 
-
             const lockedE = s1.querySelector('.wo-am')
             
 
@@ -262,7 +261,7 @@ export default class Animation {
                         
                     }
 
-                    //console.log(`coskdfj`, card)
+                    //console.log(`coskdfj`, card);
                     const lineK = card.querySelector(`.s-line`);
                     const image = card.querySelector(`.s-image`);
                     const number = card.querySelector(`.s-index p`);
@@ -298,66 +297,7 @@ export default class Animation {
     }
 
 
-    /*
-
-    nav_change(sp, p1, pa, to_view, hash) {
-        let spar = sp;
-        let p = p1;
-        let par = pa;
-
-        let prev_p = this.nav.prev_p
-        let prev_spar = this.nav.prev_spar
-        let prev_par = this.nav.prev_par
-
-        let pk = this.device.mobile ? 35 : 50;
-        let pi = this.device.mobile ? 25 : 30;
-
-
-        history.replaceState(null, "", `#${hash}`);
-        console.log("foo state", par, spar)
-
-        const navTl = gsap.timeline() 
-
-        if (prev_p && prev_par && prev_spar) {
-
-            navTl.to(prev_spar, { width: `${pi}px`, height: `${pi}px`, transformOrigin: 'bottom' })
-            navTl.to(prev_spar, { y: 21})
-            navTl.to(prev_par, { scale: 0 })
-            if (!this.device.mobile) {
-                navTl.to( prev_p, { fontSize: '0rem', opacity: 0 })
-            }
-
-        }
-        //0.91
-        navTl.to(spar, { width: `${pk}px`, height: `${pk}px`})
-        let ks = gsap.getProperty(spar, "y", "px");
-        console.log(`FOO Y`,ks);
-        navTl.to(spar, { y: 0.91})
-       
-        navTl.to(par, { scale: 1 })
-        if (!this.device.mobile) {
-            navTl.to(p, { fontSize: '0rem' })
-        }
-
-
-        this.nav.prev_p = p;
-        this.nav.prev_spar = spar;
-        this.nav.prev_par = par;
-
-
-        if (to_view) {
-            let target = to_view.target;
-            gsap.to(window, {
-                scrollTo: { autoKill: true, y: `#${target}` },
-                duration: 1.4,
-                ease: "back.out(1)"
-
-            })
-
-        }
-    }
-    */
-    nav_change(spar, p, par, to_view, hash) {
+    nav_change(spar, p, par, hash) {
         const mobile = this.device.mobile;
         const pk = mobile ? 35 : 50;
         const pi = mobile ? 25 : 30;
@@ -367,14 +307,12 @@ export default class Animation {
 
 
         if (prev) {
-            gsap.to(prev.spar, { width: pi, height: pi, transformOrigin: "bottom", duration: .6 });
-            gsap.to(prev.spar, { y: 21, duration: .3, delay: .6});
+            gsap.to(prev.spar, { keyframes: [{ y: 21, duration: .4 }, { width: pi, height: pi, transformOrigin: "bottom", duration: .6 }],  overwrite: true });
             gsap.to(prev.par, { scale: 0, delay: .9 });
             if (!mobile) gsap.to(prev.p, { fontSize: 0, opacity: 0 });
         }
 
-        gsap.to(spar, { width: pk, height: pk, duration: .6 });
-        gsap.to(spar, { y: 5, delay: .6, duration: .3 });
+        gsap.to(spar, { keyframes: [{ width: pk, height: pk, duration: .6}, { y: 5, duration: .3 }], overwrite: true });
         gsap.to(par, { scale: 1, delay: .9 });
 
         if (!mobile) gsap.to(p, { fontSize: "1rem", opacity: 1 });
@@ -388,25 +326,10 @@ export default class Animation {
         let element = document.querySelectorAll('.nav-mask')
         element.forEach(e => {
             e.addEventListener('click', e => {
-                console.log(e.target)
-
-                let spar = e.target.children[0].children[0]
-                let par = e.target.children[1]
-                let p = par.children[0]
 
                 let k = e.target.classList[1].split('-')[0]
 
-                let to_view = {  target: k }
-                console.log(`fooo destnation =>:`, spar, p, par)
-                //this.nav_change(spar, p, par, to_view, k);
-                if (to_view) {
-                    gsap.to(window, {
-                        scrollTo: `#${to_view.target}`,
-                        duration: 1.4,
-                        ease: "back.out(1)",
-                        overwrite: true,
-                    });
-                }
+                gsap.to(window, { scrollTo: `#${k}`, duration: 1.4, ease: "back.out(1)", overwrite: true, });
             })
         });
 
@@ -415,7 +338,6 @@ export default class Animation {
 
     scroll_trig() {
         let scrollArr = gsap.utils.toArray('section')
-
 
         scrollArr.forEach((arr, j) => {
             // console.log(`foo ${j}`, arr)
@@ -427,19 +349,13 @@ export default class Animation {
             let par = elK.children[1]
             let p = par.children[0]
 
-            // let k = par.classList[1].split('-')[0]
-
             ScrollTrigger.create({
                 trigger: arr,
-                // markers: true,
-                start: 'top 5.3%',
+                  start: 'top 5.3%',
                 end: "bottom 60%",
-                onEnter: () => {
-                    this.nav_change(spar, p, par, null, arr.id)
-                },
-                onEnterBack: () => {
-                    this.nav_change(spar, p, par, null, arr.id)
-                }
+                onEnter: () => { this.nav_change(spar, p, par, arr.id) },
+                onEnterBack: () => { this.nav_change(spar, p, par, arr.id) }   
+                // markers: true,
             })
         })
 
@@ -463,68 +379,8 @@ export default class Animation {
         });
         console.log(introTrig)
 
-
-
     }
 
-
-    setEvent() {
-        /* window.addEventListener('scroll', () => {
-
-            
-            clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(() => {
-                
-            }, 250);
-      }) */
-
-        
-        /* 
-        const pts = gsap.utils.toArray('.wo-spacer svg')
-        console.log(pts)
-        
-        const dfs = document.querySelector('#labs .wo-spacer svg')    
-        const cts = document.querySelector('#project .wo-spacer svg')
-        const mts = document.querySelector('#models .wo-spacer svg')
-
-        let base;
-
-        const cs = document.querySelector('p1', 'p2');
-        base = 32;
-
-
-        const c2 = dfs.querySelector('.p3')
-        console.log('foo str', c2.attributes.getNamedItem("x").value)
-        const p2 = dfs.querySelector('.p3');
-        const m2 = mts.querySelector('.p2')
-        const targetPx = 8-436;
-        const tpc = 55 - 257;
-        const tmc = -113- 86
-
-        const calp = (tmc / m2.getBBox().width) * 100; // Result: -125
-        gsap.set(m2, {
-            xPercent: calp,
-            rotation:  360,
-    
-
-        })
-        gsap.to( m2, {
-            xPercent: 0,
-            duration: 2,
-            rotation: 0,
-            ease: 'back.in(4)',
-            transformOrigin: "50% 50%",
-            delay: 7,
-            onComplete: ()=>{
-                console.log('sdk')
-            }
-        })
-        console.log('foo svg', dfs)
-        console.log('foo svg', cts)
-        */
-
-
-    }
 
 
     setScrollE() {
