@@ -253,22 +253,25 @@ p {
 }
 
 .transition-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    min-height: 100svh;
-    height: auto;
-    pointer-events: none; /* Allows clicks to pass through when hidden */
-    z-index: 4;
-    background: rgba(48, 40, 40, 0.921);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(2.4px);
-    -webkit-backdrop-filter: blur(2.4px);
-    will-change: clip-path, opacity;
-    transform: translateZ(0);
-    contain: layout style paint;
-    display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100svh;
+  pointer-events: none;
+  z-index: 4;
+  background: rgba(48, 40, 40, 0.921);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2.4px);
+  -webkit-backdrop-filter: blur(2.4px);
+
+  /* --- Performance Optimizations --- */
+  will-change: clip-path, opacity, transform;
+  contain: layout style paint;
+  transform: translateZ(0); /* Forces GPU hardware acceleration layer */
+  backface-visibility: hidden; /* Prevents blurry sub-pixel rendering during transforms */
+
+  display: none;
 }
 
 .lil-gui, 

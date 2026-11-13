@@ -75,19 +75,10 @@ export default class Event {
 		//theme change
 		let device = this.app.sizes.device;
 		let element = document.querySelector(".util .theme .icons-t")
-		let te = document.querySelector('.transition-overlay')
 
 		function snapElementToTarget(elementToMove, targetElement) {
 			const targetRect = targetElement.getBoundingClientRect();
-			gsap.set(elementToMove, {
-				position: 'fixed',
-				top: targetRect.top,
-				left: targetRect.left,
-				width: targetRect.width,
-				height: targetRect.height,
-				margin: 0,
-				zIndex: 9
-			});
+			gsap.set(elementToMove, { position: 'fixed', top: targetRect.top, left: targetRect.left, height: targetRect.height,  width: targetRect.width, margin: 0 });
 		}
 		const transOver = document.querySelector('.transition-overlay')
 
@@ -95,25 +86,20 @@ export default class Event {
 
 		element.addEventListener('click', (e) => {
 			console.log("yo")
-			
-			gsap.to( transOver, { display:`block`}) 
 			snapElementToTarget(transOver, element)
 
 			gsap.to(transOver, {
-				clipPath: `circle(50% at 50% 50%)`,
-				duration: 2.2,
-				ease: 'power2.inOut',
-				scale: 53,
-				duration: 2.2,
-				onStart: ()=>{ gsap.set(transOver, {autoAlpha:1 }) },
-				onComplete: () => { gsap.to(transOver, { keyframes: [ {clipPath: `circle(0% at  50% 50%)`, scale: 1, duration: 2,}, {autoAlpha: 0, display:`none`} ] });
-
-				}
-
+				keyframes: [
+					{ scale: 45, duration: .3},
+					{ clipPath: `circle(50% at 50% 50%)`, duration: 1.8, ease: 'power2.inOut' }, 
+					{ clipPath: `circle(0% at 50% 50%)`, duration: 1.7, ease: 'power3.out' },					
+					{ scale: 1, duration: .3},
+				],
+				overwrite: true,
+				onStart: () =>{ gsap.set(transOver, { display: "block", autoAlpha: 1 }) },
+				onComplete: () =>{ gsap.set(transOver, { display: "none", autoAlpha: 0 }) },
 			});
-
 			gsap.to(element, { rotate: '+=180deg', overwrite: true })
-
 		})
 
 	}

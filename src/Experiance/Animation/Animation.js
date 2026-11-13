@@ -424,29 +424,24 @@ export default class Animation {
         //home-introHeader,
         const homeSec = document.querySelector('#home .page-home');
 
-        let homTl = gsap.timeline({
-            defaults: {
-                ease: 'none'
-            },
-            scrollTrigger: {
-                trigger: homeSec,
-                toggleActions: "play reverse play reverse",
-                start: "center center",
-                end: "bottom 70%",
-                invalidateOnRefresh: true,
-                //markers: true,
-                }
-        });
+        const homTl = gsap.timeline({ defaults: { ease: 'none' },
+            scrollTrigger: {  trigger: homeSec, toggleActions: "play reverse play reverse", start: "center center", end: "bottom 70%", invalidateOnRefresh: true, //markers: true,
+            }});
+        const homePaTl = gsap.timeline({repeat: -1});
+
         const mainHead = homeSec.querySelector(`.heading-cont h1`);
         const mainHeSplit = SplitText.create( mainHead, { type: "words, chars" });
+        const headPa = homeSec.querySelectorAll(`.subhead-cont h4`);
 
         gsap.set( homeSec.querySelector(`.subhead-cont h4`), {opacity: 0})
         gsap.set( mainHead, {yPercent: 100});
         gsap.set( mainHeSplit.words, {opacity: 0 });
        
-        homTl.to( mainHeSplit.words, {yPercent: -100, opacity: 1, stagger: .3, duration: .3})
+        homTl.to( mainHeSplit.words, {yPercent: -100, opacity: 0, stagger: .3, duration: .3})
         
-        homTl.to( homeSec.querySelectorAll(`.subhead-cont h4`), {yPercent: -100, opacity: 1, duration: 1})
+        homePaTl.to( headPa, {yPercent: -100, opacity: 0,  duration: .3})
+        homePaTl.to( headPa, {yPercent: 0, stagger: 1.9, opacity: 1,  duration: 2})    
+        homePaTl.to( headPa, {yPercent: 100, stagger: 1.9, opacity: 0,  duration: 1}, `-=2`)    
 
 
         //page-introHeader,
