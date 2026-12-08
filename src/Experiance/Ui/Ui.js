@@ -88,10 +88,31 @@ export default class Ui{
         const sg = document.querySelector('.stat-dom-k')     
         pf.add(theme, 'lilGuiX').name('lil-gui-x').min(-300).max(40).step(.1).onChange( () =>{gsap.set(lg, {x: theme.lilGuiX})});
         pf.add(theme, 'lilGuiY').name('lil-gui-y').min(-500).max(500).step(.1).onChange( () =>{gsap.set(lg, {y: theme.lilGuiY})});
-        pf.add(theme, 'scaleGui').name('lil-gui-scale').min(0).max(5).step(.01).onChange( () =>{gsap.set(lg, {y: theme.scaleGui})});
+        pf.add(theme, 'scaleGui').name('lil-gui-scale').min(0).max(5).step(.01).onChange( () =>{gsap.set(lg, {scale: theme.scaleGui})});
 
         pf.add(theme, 'statX').name('stats-x').min(-300).max(40).step(.1).onChange( () =>{gsap.set(sg, {x: theme.statX})});
         pf.add(theme, 'statY').name('stats-y').min(-500).max(500).step(.1).onChange( () =>{gsap.set(sg, {y: theme.statY})});
+
+
+        //loadering_conf
+        const lc = this.ui.addFolder("loading-config")
+                                     .close(); 
+ 
+        const loadI = document.querySelector('.loader .parent')
+        const loadL = document.querySelector('.load-label')   
+        const loadNum = document.querySelector('.loder-info') 
+
+        lc.add(theme, 'loadIconPosX').name('icon-x').min(-200).max(40).step(.1).onChange( () =>{gsap.set(loadI, {x: theme.loadIconPosX})});
+        lc.add(theme, 'loadIconPosY').name('icon-y').min(-200).max(200).step(.1).onChange( () =>{gsap.set(loadI, {y: theme.loadIconPosY})});
+        lc.add(theme, 'loadIconScale').name('icon-scale').min(0).max(5).step(.001).onChange( () =>{gsap.set(loadI, {scale: theme.loadIconScale})});
+
+        lc.add(theme, 'loadParaPosX').name('label-x').min(-10).max(200).step(.0001).onChange( () =>{gsap.set(loadL, {x: theme.loadParaPosX})});
+        lc.add(theme, 'loadParaPosY').name('label-y').min(-50).max(50).step(.001).onChange( () =>{gsap.set(loadL, {y: theme.loadParaPosY})});
+
+        lc.add(theme, 'loadNumPosX').name('number-x').min(-300).max(40).step(.001).onChange( () =>{gsap.set(loadNum, {x: theme.loadNumPosX})});
+        lc.add(theme, 'loadNumPosY').name('number-y').min(-500).max(500).step(.001).onChange( () =>{gsap.set(loadNum, {y: theme.loadNumPosY})});
+        
+
 
         //commons
         //heading

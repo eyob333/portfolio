@@ -8,6 +8,19 @@ const theme = {
     mainTexColor:'#fffffff',
     prefTexColor: '#fffffff', 
 
+    // Loading
+    loadIconPosX:0,
+    loadIconPosY:0,
+    loadIconScale: 0,
+
+    loadParaPosX:0,
+    loadParaPosY:0,
+
+    loadNumPosX: 0,
+    loadNumPosY: 0,
+
+
+
 
     // Nav
     navPosX:0,

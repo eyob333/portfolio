@@ -42,7 +42,7 @@ body {
   background-color: #8d938a;
   /* no padding-bottom here */
 }
-
+/*
 html,
 body,
 a,
@@ -53,7 +53,7 @@ select,
 [role="button"] {
   cursor: none !important;
 }
-
+ */
 body {
   margin: 0;
   border: 0;
@@ -155,7 +155,6 @@ p {
   left: 50%;
   transform: translate(-50%, -50%);
 
-
 }
 
 
@@ -163,7 +162,6 @@ p {
   position: relative;
   width: 400px;
   height: 100px;
-
   /* overflow: hidden;  */
   position: relative;
   /* background: black; */
@@ -183,53 +181,67 @@ p {
   left: 0;
 }
 
-
-.loder-info{
+.loder-info {
   position: absolute;
+  transform: scale(.57) scaleX(1.17);
   z-index: 4;
   right: 10px;
   bottom: 10px;
-  background-color: rgba(137, 137, 137, 0.281);
-  width: 300px;
-  height: 60px;
-  display: grid;
-  grid-template-columns: 100%;
-  grid-template-rows: 98% 2%;
-  align-items: center;
-  clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
- 
-  .loder-text{
-    width: 100%;
-    width: 100%;
-    position: relative;
-    height: 60%;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
+  width: 271px;
+  height: 116px;
 
-  }
-  .loder-text p{
-    position: absolute;
+  * {
     margin: 0;
-    /*top: 50%; */
-    font-size: .8rem;
-    color: #dedede;
-    text-align: left;
-    padding: 0 22px;
-    font-family: 'Primeform';
-   
-
   }
-  .load-line{
-    height: 4px;
-    background-color: aqua;
-    width: 100%;
-    transform: scaleX(0) ;  
-    transform-origin: left;
+
+  .loder-num {
+    p {
+      color: #dedede;
+      font-family: 'Elms';
+      font-size: 9.6rem;
+    }
+  }
+
+}
+
+.load-label {
+  z-index: 4;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(.57) scaleX(1.17);
+  width: 344px;
+  height: 96.61px;
+  background-color: #7477737d;
+
+  p {
+    margin: 0;
+    font-family: 'Yasb';
+    font-size: 2.375rem;
+    color: #BEB2B2;
   }
 }
 
+.linebar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(.57) scaleX(1.17);
+}
 
+/*************************************** temp-lines   *******************************/
+
+.liners-temp {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(.57) scaleX(1.17);
+   margin: 0;
+
+
+  
+}
 
 
 
@@ -238,6 +250,7 @@ p {
   position: relative;
   z-index: 3;
   margin: 0;
+  visibility: hidden;
 }
 
 .underlay-container-div {

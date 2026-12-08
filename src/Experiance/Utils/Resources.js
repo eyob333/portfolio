@@ -9,7 +9,7 @@ export default class Resources extends EventEmitter{
         super()
         this.sources = sources
         this.loadingManager = loadingManager
-        
+        this.tempArr = []
 
         //set up
         this.item = {}
@@ -64,6 +64,10 @@ export default class Resources extends EventEmitter{
 
             else if (source.type === 'image') {
                 this.loadingManager.itemStart(source.path); 
+                if( source.pathK){
+                    console.log(`sccop`, typeof(source.pathK) === Object ? 'urrrrr':'furrrr')
+
+                }
 
                 const img = new Image();
                 img.crossOrigin = 'anonymous';
@@ -81,72 +85,66 @@ export default class Resources extends EventEmitter{
 
         else if (source.type === 'video') {
             this.loadingManager.itemStart(source.path);
+
             const video = document.createElement('video');
-            video.crossOrigin = 'anonymous';
-            video.preload = 'auto';
+            video.crossOrigin = 'anonymous';   // remove if same-origin
             video.muted = true;
-            video.loop = true; // if you want it looping for the texture
+            video.defaultMuted = true;
+            video.loop = true;
             video.playsInline = true;
+            video.preload = 'auto';
+            video.setAttribute('muted', '');
             video.setAttribute('playsinline', '');
             video.setAttribute('webkit-playsinline', '');
-            video.setAttribute('muted', '');
 
-            // Safari wants it in the DOM with real size, but it must not affect layout
+            // Keep it in the DOM (iOS is happier), but out of layout
             Object.assign(video.style, {
-            position: 'fixed',
-            top: '0',
-            left: '0',
-            width: '320px',
-            height: '180px',
-            opacity: '0',
-            pointerEvents: 'none',
-            zIndex: '-1',
-            contain: 'strict'
+                position: 'fixed', top: '0', left: '0',
+                width: '1px', height: '1px',
+                opacity: '0', pointerEvents: 'none', zIndex: '-1'
             });
-            video.width = 320;
-            video.height = 180;
-
             document.body.appendChild(video);
-            video.src = source.path;
 
             let isFinished = false;
-
             const finishLoading = () => {
-                if (!isFinished) {
-                    isFinished = true;
-                    
-                    // Clean up the temporary DOM node once loaded
-                    if (video.parentNode) {
-                        video.parentNode.removeChild(video);
-                    }
-
-                    this.sourceLoaded(source, video);
-                    this.loadingManager.itemEnd(source.path);
-                }
+                if (isFinished) return;
+                isFinished = true;
+                this.sourceLoaded(source, video);
+                this.loadingManager.itemEnd(source.path);
             };
 
-            video.addEventListener('loadeddata', finishLoading, { once: true });
-            video.addEventListener('canplay', finishLoading, { once: true });
-            video.addEventListener('canplaythrough', finishLoading, { once: true });
+            // Resolve as soon as there's real data (HAVE_CURRENT_DATA = 2)
+            const onReady = () => { if (video.readyState >= 2) finishLoading(); };
+            video.addEventListener('loadeddata', onReady);
+            video.addEventListener('canplay', onReady);
 
-            video.addEventListener('error', (e) => {
-                if (!isFinished) {
-                    console.warn(`Video error caught in Safari: ${source.path}`, e);
-                    finishLoading();
-                }
+            video.addEventListener('error', () => {
+                console.warn('Video error:', source.path, video.error);
+                finishLoading(); // or skip the texture instead
             });
 
-            // Safety fallback timeout
-            setTimeout(() => {
-                if (!isFinished) {
-                    console.warn(`Safari video load timed out, forcing continuation: ${source.path}`);
-                    finishLoading();
-                }
-            }, 4000);
-
+            video.src = source.path;
             video.load();
-        }
 
+            // iOS only starts fetching once play() is called
+            const tryPlay = () => {
+                const p = video.play();
+                if (p && p.catch) p.catch(err => console.warn('Autoplay blocked:', err));
+            };
+            tryPlay();
+
+            // Low Power Mode / blocked autoplay: start on first touch
+            const unlock = () => {
+                tryPlay();
+                window.removeEventListener('touchend', unlock);
+                window.removeEventListener('click', unlock);
+            };
+            window.addEventListener('touchend', unlock, { once: true, passive: true });
+            window.addEventListener('click', unlock, { once: true });
+
+            // Fallback so the loader never hangs
+            setTimeout(finishLoading, 6000);
+        }
         else if (source.type === 'font') {
             this.loadingManager.itemStart(source.path);
 
