@@ -39,63 +39,35 @@ export default [
      },
 
      //fonts
-     {
-        name: 'Kapiler',
-        type: 'font',
-        path: '/fonts/kapiler.regular.woff2'
-    },
-    {
-        name: 'NextSphere',
-        type: 'font',
-        path: '/fonts/next_sphere/Next Sphere Thin.otf'
-    },
-    {
-        name: 'NextSphereLight',
-        type: 'font',
-        path: '/fonts/next_sphere/NextSphereLight.otf'
-    },
-    {
-        name: 'NextSphereExtraLight',
-        type: 'font',
-        path: '/fonts/next_sphere/Next Sphere Extra Light.otf'
-    },
-
-
-    {
-        name: 'Jura',
-        type: 'font',
-        path: '/fonts/identidad-cdnfonts/Identidad-ExtraLight.otf'
-    },
-        {
-        name: 'NeverMind-Bauhaus',
-        type: 'font',
-        path: '/fonts/nevermind/NeverMindBauhaus-Regular.ttf'
-    },
-    {
-        name: 'Radenes',
-        type: 'font',
-        path: 'fonts/radenes/Radenes.otf'
-    },
-    {
-        name: 'Poiret',
-        type: 'font',
-        path: 'fonts/poiret-one/PoiretOne-Regular.ttf'
-    },
-    {
-        name: 'Primeform',
-        type: 'font',
-        path: 'fonts/primeform-pro/PrimeformPro-Light.otf'
-    },
     {
         name: 'Yasb',
         type: 'font',
         path: 'fonts/ysabeau-office/YsabeauOffice].ttf'
     },
     {
-        name: 'Elms',
+        name: 'ElmsB',
         type: 'font',
         path: 'fonts/Elms_Sans/ElmsSans-Bold.ttf'
     },
-
-
+    {
+        name: 'ElmsM',
+        type: 'font',
+        path: 'fonts/Elms_Sans/ElmsSans-Medium.ttf'
+    },
+    {
+        name: 'UrbanM',
+        type: 'font',
+        path: 'fonts/Urbanist/Urbanist-Medium.ttf'
+    },
+    {
+        name: 'Urban',
+        type: 'font',
+        path: 'fonts/Urbanist/Urbanist-Regular.ttf'
+    },
+       
+    {
+        name: 'Major',
+        type: 'font',
+        path: 'fonts/Major_Mono/MajorMonoDisplay-Regular.ttf'
+    }
 ]

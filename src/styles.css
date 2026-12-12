@@ -197,7 +197,7 @@ p {
   .loder-num {
     p {
       color: #dedede;
-      font-family: 'Elms';
+      font-family: 'ElmsB';
       font-size: 9.6rem;
     }
   }
@@ -238,7 +238,7 @@ p {
   left: 50%;
   transform: translate(-50%, -50%) scale(.57) scaleX(1.17);
    margin: 0;
-
+  pointer-events: none;
 
   
 }

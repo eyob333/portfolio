@@ -1,6 +1,6 @@
-import { formIcons } from '../../assets/contactIcons'
-import { theme } from '../../assets/config'
 import gsap from 'gsap'
+import { formIcons } from '../../assets/contactIcons'
+import theme from '../../assets/config.json' with { type: 'json' };
 import '../Styles/Contact.css'
 
 export default class Contact{

@@ -1,8 +1,8 @@
-import '../Styles/Nav.css'
+import gsap from 'gsap';
 import ContactIcons from "../../assets/contactIcons";
 import navIcon from "../../assets/navIcon";
-import { theme } from '../../assets/config';
-import gsap from 'gsap';
+import theme from '../../assets/config.json' with { type: 'json' };
+import '../Styles/Nav.css'
 
 
 export default class Nav{

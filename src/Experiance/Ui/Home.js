@@ -1,7 +1,9 @@
+import gsap from 'gsap';
+
 import '../Styles/Home.css'
 import icons from "../../assets/techStackIcons";
-import { theme } from '../../assets/config';
-import gsap from 'gsap';
+import theme from '../../assets/config.json' with { type: 'json' };
+
 
 export default class Home{
 

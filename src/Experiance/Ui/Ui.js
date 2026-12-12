@@ -9,8 +9,7 @@ import Labs from "./Labs";
 import Contact from "./Contact";
 import Models from "./Models";
 import Underlay from "./Underlay";
-import { theme } from "../../assets/config";
-
+import theme from '../../assets/config.json' with { type: 'json' };
 
 
 export default class Ui{
@@ -57,6 +56,10 @@ export default class Ui{
     }
 
 
+    setInstace(){
+
+    }
+
 
 
     setDebug(){
@@ -102,8 +105,8 @@ export default class Ui{
         const loadL = document.querySelector('.load-label')   
         const loadNum = document.querySelector('.loder-info') 
 
-        lc.add(theme, 'loadIconPosX').name('icon-x').min(-200).max(40).step(.1).onChange( () =>{gsap.set(loadI, {x: theme.loadIconPosX})});
-        lc.add(theme, 'loadIconPosY').name('icon-y').min(-200).max(200).step(.1).onChange( () =>{gsap.set(loadI, {y: theme.loadIconPosY})});
+        lc.add(theme, 'loadIconPosX').name('icon-x').min(-200).max(40).step(.001).onChange( () =>{gsap.set(loadI, {x: theme.loadIconPosX})});
+        lc.add(theme, 'loadIconPosY').name('icon-y').min(-100).max(40).step(.001).onChange( () =>{gsap.set(loadI, {y: theme.loadIconPosY})});
         lc.add(theme, 'loadIconScale').name('icon-scale').min(0).max(5).step(.001).onChange( () =>{gsap.set(loadI, {scale: theme.loadIconScale})});
 
         lc.add(theme, 'loadParaPosX').name('label-x').min(-10).max(200).step(.0001).onChange( () =>{gsap.set(loadL, {x: theme.loadParaPosX})});

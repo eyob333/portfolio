@@ -1,8 +1,8 @@
-import '../Styles/Projects.css'
+import gsap from 'gsap';
 import projectsC from "../../assets/porojectCards";
 import { proSvg } from '../../assets/secIcons';
-import { theme } from '../../assets/config';
-import gsap from 'gsap';
+import theme from '../../assets/config.json' with { type: 'json' };
+import '../Styles/Projects.css'
 
 export default class Project{
     constructor(root, ui, device, resouces){
