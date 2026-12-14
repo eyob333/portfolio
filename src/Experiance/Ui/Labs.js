@@ -26,18 +26,15 @@ export default class Labs{
                         <p>Ideas, Experiments, Tweeks</p>
                     </div> 
                 </div>
-                <div class="slide-wrapper">  
-                    <div class="slider slider-lab ks"  base="${this.device.mobile? 1: 3 }" >
+                <div class="slide-wrapper">
+                    <div class="slider slider-lab ks"  base="${this.device.mobile ? 1 : 3 }" >
 
                         <div class="sliders">
                         </div>
-
-                            <div class="wo-am">
-                                <div class="wo-spacer">
-
-                                </div>
+                         <div class="wo-am">
+                            <div class="wo-spacer">
                             </div>
-
+                        </div>
 
                     </div>
                  </div>

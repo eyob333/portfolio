@@ -29,7 +29,7 @@ export default (resources) => {
     };
 
     const flowFileds = {
-        name: 'gpgpu flow fields',
+        name: 'gpgpu flowfields',
         link: 'https://gpgpu-flowfields-shaders.vercel.app/',
         role: 'frontend developer, shader artist',
         vid,

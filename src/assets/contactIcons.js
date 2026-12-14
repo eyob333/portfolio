@@ -1,42 +1,47 @@
 
-
-
 const  instagram = `
-    <svg viewBox="0 0 25.00 25.00" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.05"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M15.5 5H9.5C7.29086 5 5.5 6.79086 5.5 9V15C5.5 17.2091 7.29086 19 9.5 19H15.5C17.7091 19 19.5 17.2091 19.5 15V9C19.5 6.79086 17.7091 5 15.5 5Z" stroke="#ffffff" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 15C10.8431 15 9.5 13.6569 9.5 12C9.5 10.3431 10.8431 9 12.5 9C14.1569 9 15.5 10.3431 15.5 12C15.5 12.7956 15.1839 13.5587 14.6213 14.1213C14.0587 14.6839 13.2956 15 12.5 15Z" stroke="#ffffff" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"></path> <rect x="15.5" y="9" width="2" height="2" rx="1" transform="rotate(-90 15.5 9)" fill="#ffffff"></rect> <rect x="16" y="8.5" width="1" height="1" rx="0.5" transform="rotate(-90 16 8.5)" stroke="#ffffff" stroke-linecap="round"></rect> </g></svg>
-`
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23.1723 7.75H23.1892M10.65 29.5H19.35C26.6 29.5 29.5 26.6 29.5 19.35V10.65C29.5 3.4 26.6 0.5 19.35 0.5H10.65C3.4 0.5 0.5 3.4 0.5 10.65V19.35C0.5 26.6 3.4 29.5 10.65 29.5ZM15 20.075C17.8029 20.075 20.075 17.8029 20.075 15C20.075 12.1972 17.8029 9.925 15 9.925C12.1972 9.925 9.925 12.1972 9.925 15C9.925 17.8029 12.1972 20.075 15 20.075Z" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF9F9"/>
+    </svg>
+`;
 
 const email = `
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ffffff" stroke-width="1.92"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><polygon points="56 20 32 12 8 20 8 52 56 52 56 20"></polygon><polyline points="48 28 32 36 16 28"></polyline></g></svg>
-`
-
+    <svg width="31" height="26" viewBox="0 0 31 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25.3133 10.4522L15.388 15.4148L5.46266 10.4522M30.276 5.48951L15.388 0.526855L0.5 5.48951V25.3401H30.276V5.48951Z" stroke="#FFF9F9"/>
+    </svg>
+`;
 
 
 const discord = `
-<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" stroke="#ffffff" stroke-width="1.44"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><defs><style>.a{fill:none;stroke:#ffffff;stroke-linecap:round;stroke-linejoin:round;}</style></defs><path class="a" d="M17.59,34.1733c-.89,1.3069-1.8944,2.6152-2.91,3.8267C7.3,37.79,4.5,33,4.5,33A44.83,44.83,0,0,1,9.31,13.48,16.47,16.47,0,0,1,18.69,10l1,2.31A32.6875,32.6875,0,0,1,24,12a32.9643,32.9643,0,0,1,4.33.3l1-2.31a16.47,16.47,0,0,1,9.38,3.51A44.8292,44.8292,0,0,1,43.5,33s-2.8,4.79-10.18,5a47.4193,47.4193,0,0,1-2.86-3.81m6.46-2.9c-3.84,1.9454-7.5555,3.89-12.92,3.89s-9.08-1.9446-12.92-3.89"></path><circle class="a" cx="17.847" cy="26.23" r="3.35"></circle><circle class="a" cx="30.153" cy="26.23" r="3.35"></circle></g></svg>
+    <svg width="34" height="25" viewBox="0 0 34 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11.5762 21.2211C10.8231 22.3409 9.9732 23.4619 9.11385 24.5C2.86923 24.3201 0.5 20.2158 0.5 20.2158C0.588758 14.4005 1.98041 8.68161 4.57 3.49036C6.84631 1.68709 9.61995 0.645074 12.5069 0.508569L13.3531 2.48786C14.5616 2.31796 15.7799 2.22923 17 2.22224C18.2255 2.22633 19.4495 2.3122 20.6638 2.47929L21.51 0.5C24.3998 0.643898 27.1737 1.69501 29.4469 3.5075C32.0282 8.69496 33.414 14.4077 33.5 20.2158C33.5 20.2158 31.1308 24.3201 24.8862 24.5C24.026 23.4536 23.2183 22.364 22.4662 21.2355M27.9323 18.7506C24.6831 20.4175 21.5392 22.0837 17 22.0837C12.4608 22.0837 9.31692 20.4175 6.06769 18.7506M14.6282 14.415C14.6282 16.0003 13.3591 17.2854 11.7936 17.2854C10.2281 17.2854 8.959 16.0003 8.959 14.415C8.959 12.8298 10.2281 11.5446 11.7936 11.5446C13.3591 11.5446 14.6282 12.8298 14.6282 14.415ZM25.041 14.415C25.041 16.0003 23.7719 17.2854 22.2064 17.2854C20.6409 17.2854 19.3718 16.0003 19.3718 14.415C19.3718 12.8298 20.6409 11.5446 22.2064 11.5446C23.7719 11.5446 25.041 12.8298 25.041 14.415Z" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF9F9"/>
+    </svg>
 `;
 
 const whatsapp = `
-<svg viewBox="-4.8 -4.8 57.60 57.60" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" stroke="#ffffff" stroke-width="1.9200000000000004"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><defs><style>.cls-1{fill:none;stroke:#ffffff;stroke-linecap:round;stroke-linejoin:round;}</style></defs><path class="cls-1" d="M24,2.5A21.52,21.52,0,0,0,5.15,34.36L2.5,45.5l11.14-2.65A21.5,21.5,0,1,0,24,2.5ZM13.25,12.27h5.86a1,1,0,0,1,1,1,10.4,10.4,0,0,0,.66,3.91,1.93,1.93,0,0,1-.66,2.44l-2.05,2a18.6,18.6,0,0,0,3.52,4.79A18.6,18.6,0,0,0,26.35,30l2-2.05c1-1,1.46-1,2.44-.66a10.4,10.4,0,0,0,3.91.66,1.05,1.05,0,0,1,1,1v5.86a1.05,1.05,0,0,1-1,1,23.68,23.68,0,0,1-15.64-6.84,23.6,23.6,0,0,1-6.84-15.64A1.07,1.07,0,0,1,13.25,12.27Z"></path></g></svg>
-
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 0.5C12.4812 0.502706 10.0065 1.16088 7.81917 2.4098C5.63183 3.65872 3.80717 5.45539 2.5246 7.62318C1.24203 9.79096 0.545707 12.2552 0.504084 14.7736C0.462461 17.2921 1.07698 19.778 2.28721 21.987L0.5 29.5L8.01302 27.7128C9.9508 28.7758 12.1059 29.3818 14.3137 29.4844C16.5215 29.587 18.7236 29.1835 20.7516 28.3048C22.7796 27.4261 24.5799 26.0954 26.0149 24.4145C27.45 22.7335 28.4817 20.7467 29.0314 18.606C29.581 16.4652 29.634 14.2271 29.1863 12.0628C28.7386 9.89839 27.802 7.86501 26.4481 6.11801C25.0943 4.371 23.359 2.95661 21.3748 1.98292C19.3907 1.00922 17.2102 0.501998 15 0.5ZM7.75 7.08907H11.7021C11.881 7.08907 12.0525 7.16012 12.179 7.2866C12.3055 7.41308 12.3765 7.58462 12.3765 7.76349C12.3544 8.66289 12.5055 9.55816 12.8216 10.4005C12.9578 10.6824 12.9877 11.004 12.9059 11.3063C12.8242 11.6085 12.6362 11.8712 12.3765 12.046L10.994 13.3949C11.607 14.592 12.4085 15.6828 13.3679 16.6253C14.3029 17.6004 15.3892 18.4179 16.5849 19.0465L17.9337 17.664C18.6081 16.9895 18.9184 16.9895 19.5793 17.2188C20.4216 17.535 21.3169 17.6861 22.2163 17.664C22.3925 17.6722 22.5593 17.7459 22.6841 17.8706C22.8088 17.9953 22.8825 18.1622 22.8907 18.3384V22.2905C22.8825 22.4667 22.8088 22.6335 22.6841 22.7582C22.5593 22.883 22.3925 22.9567 22.2163 22.9649C18.2491 22.792 14.4886 21.1474 11.6684 18.3519C8.86844 15.5347 7.22303 11.7724 7.05535 7.80395C7.05695 7.61832 7.13004 7.44044 7.25941 7.3073C7.38878 7.17416 7.56449 7.096 7.75 7.08907Z" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF9F9"/>
+    </svg>
 `;
 
 const telegram = `
-<svg viewBox="0 0 48 48" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" stroke="#ffffff" stroke-width="1.44"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><defs><style>.cls-1{fill:none;stroke:#ffffff;stroke-linecap:round;stroke-linejoin:round;}</style></defs><path class="cls-1" d="M40.83,8.48c1.14,0,2,1,1.54,2.86l-5.58,26.3c-.39,1.87-1.52,2.32-3.08,1.45L20.4,29.26a.4.4,0,0,1,0-.65L35.77,14.73c.7-.62-.15-.92-1.07-.36L15.41,26.54a.46.46,0,0,1-.4.05L6.82,24C5,23.47,5,22.22,7.23,21.33L40,8.69a2.16,2.16,0,0,1,.83-.21Z"></path></g></svg>
+    <svg width="31" height="26" viewBox="0 0 31 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M29.1487 0.5C30.0731 0.5 30.7705 1.3055 30.3975 2.80374L25.8725 23.9884C25.5562 25.4947 24.6398 25.8572 23.3748 25.1564L12.5811 17.2383C12.5393 17.2085 12.5052 17.1692 12.4816 17.1237C12.4581 17.0781 12.4458 17.0277 12.4458 16.9765C12.4458 16.9254 12.4581 16.8749 12.4816 16.8294C12.5052 16.7839 12.5393 16.7446 12.5811 16.7148L25.0453 5.53439C25.613 5.03498 24.9237 4.79333 24.1776 5.24441L8.53452 15.0474C8.48708 15.0781 8.43322 15.0977 8.37701 15.1047C8.32081 15.1117 8.26375 15.1058 8.21015 15.0876L1.56854 13.0014C0.0926218 12.5745 0.0926217 11.5676 1.90102 10.8507L28.4756 0.669155C28.6863 0.568726 28.9152 0.511212 29.1487 0.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF9F9"/>
+    </svg>
 `;
 
 const github = `
-    <svg viewBox="-5.28 -5.28 58.56 58.56" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" stroke="#ffffff" stroke-width="1.968"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><defs><style>.cls-1{fill:none;stroke:#ffffff;stroke-linecap:round;stroke-linejoin:round;fill-rule:evenodd;}</style></defs><path class="cls-1" d="M24,2.5a21.5,21.5,0,0,0-6.8,41.9c1.08.2,1.47-.46,1.47-1s0-1.86,0-3.65c-6,1.3-7.24-2.88-7.24-2.88A5.7,5.7,0,0,0,9,33.68c-1.95-1.33.15-1.31.15-1.31a4.52,4.52,0,0,1,3.29,2.22c1.92,3.29,5,2.34,6.26,1.79a4.61,4.61,0,0,1,1.37-2.88c-4.78-.54-9.8-2.38-9.8-10.62a8.29,8.29,0,0,1,2.22-5.77,7.68,7.68,0,0,1,.21-5.69s1.8-.58,5.91,2.2a20.46,20.46,0,0,1,10.76,0c4.11-2.78,5.91-2.2,5.91-2.2a7.74,7.74,0,0,1,.21,5.69,8.28,8.28,0,0,1,2.21,5.77c0,8.26-5,10.07-9.81,10.61a5.12,5.12,0,0,1,1.46,4c0,2.87,0,5.19,0,5.9s.39,1.24,1.48,1A21.5,21.5,0,0,0,24,2.5"></path></g></svg>
+    <svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.3665 0.500002C11.837 0.498188 8.42208 1.75283 5.73327 4.03926C3.04446 6.32569 1.25734 9.49458 0.691929 12.9785C0.126518 16.4624 0.819737 20.0339 2.64746 23.0533C4.47517 26.0727 7.31803 28.343 10.667 29.4574C11.4134 29.5957 11.6829 29.1395 11.6829 28.7663C11.6829 28.3931 11.6829 27.4809 11.6829 26.2438C7.53624 27.1422 6.67927 24.2534 6.67927 24.2534C6.40499 23.3394 5.80823 22.556 4.99987 22.0488C3.65221 21.1296 5.10354 21.1434 5.10354 21.1434C5.57429 21.2093 6.02379 21.3817 6.41782 21.6476C6.81185 21.9135 7.14 22.2658 7.37729 22.6777C8.70421 24.9514 10.8328 24.2949 11.7036 23.9148C11.7724 23.1598 12.1081 22.4541 12.6504 21.9244C9.34695 21.5512 5.87758 20.2795 5.87758 14.5848C5.85569 13.1075 6.40537 11.6788 7.41184 10.5971C6.95458 9.31612 7.00653 7.90848 7.55697 6.66469C7.55697 6.66469 8.80097 6.26385 11.6414 8.18513C14.0758 7.52165 16.6434 7.52165 19.0778 8.18513C21.9182 6.26385 23.1622 6.66469 23.1622 6.66469C23.7085 7.90944 23.7604 9.31547 23.3073 10.5971C24.3119 11.6795 24.8592 13.1083 24.8347 14.5848C24.8347 20.2933 21.3791 21.5443 18.0549 21.9175C18.4116 22.2789 18.6863 22.7128 18.8604 23.1898C19.0345 23.6668 19.1039 24.1757 19.0639 24.6819C19.0639 26.6654 19.0639 28.2687 19.0639 28.7594C19.0639 29.2501 19.3335 29.6164 20.0868 29.4505C23.4323 28.3317 26.2706 26.0591 28.094 23.0393C29.9175 20.0195 30.607 16.4494 30.0393 12.9677C29.4717 9.48607 27.6838 6.31994 24.9956 4.03571C22.3074 1.75149 18.8941 0.498185 15.3665 0.500002Z" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF9F9"/>
+    </svg>
 `;
 
 
-const formIcons = [
+export default [ 
+    {name: 'email', link: 'mailto:jemijobs224@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Winter,%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.%0A%0ARegards,', icon: email},
+    {name: 'instagram', link: 'https://www.instagram.com/jemijobs224/', icon: instagram},
     {name: 'whatsapp', link: 'https://wa.me/chasingshadows4u', icon: whatsapp},
     {name: 'discord', link: 'https://discord.gg/someting', icon: discord},
-    {name: 'telegram', link: 'https://t.me/chasingShadows4', icon: telegram},
-    {name: 'email', link: 'mailto:jemijobs224@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Winter,%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.%0A%0ARegards,', icon: email},
     {name: 'github', link: 'https://github.com/eyob333', icon: github},
-    {name: 'instagram', link: 'https://www.instagram.com/jemijobs224/', icon: instagram}
-
+    {name: 'telegram', link: 'https://t.me/chasingShadows4', icon: telegram}
 ]
-export default ContactIcons
-export {formIcons}
