@@ -1,6 +1,5 @@
 import gsap from 'gsap';
 import projectsC from "../../assets/porojectCards";
-import { proSvg } from '../../assets/secIcons';
 import theme from '../../assets/config.json' with { type: 'json' };
 import '../Styles/Projects.css'
 
@@ -24,7 +23,7 @@ export default class Project{
         this.parent = document.createElement('section')
         this.parent.id = "project" 
         this.parent.classList.add('page')
-        // parent.classList.add('project')
+
         this.parent.innerHTML= `
                         <div class="intro-header header-proj"> 
                             <div class="title-cont"> 
@@ -40,7 +39,6 @@ export default class Project{
 
                                 <div class="wo-am">
                                     <div class="wo-spacer">
-                                        ${proSvg}
                                     </div>
                                 </div>
 
@@ -113,18 +111,8 @@ export default class Project{
         this.debug.add(theme, 'projVidPosX').name('vid-pos-x').min(-300).max(300).step(.1).onChange( () =>{gsap.set(vid, {x: theme.projVidPosX})});
         this.debug.add(theme, 'projVidPosY').name('vid-pos-y').min(-300).max(300).step(.1).onChange( () =>{gsap.set(vid, {y: theme.projVidPosY})});
 
-        this.debug.add(theme, 'projTitFontFam', ['NextSphere', 'NextSphereLight', 'NextSphereExtraLight',]).name('title-font-family').onChange( () =>{gsap.set( title, { fontFamily: theme.projTitFontFam })} ); 
-        this.debug.add(theme, 'projTitFontSize').name('title-font-size').min(0.5).max(12).step(.01).onChange( () =>{gsap.set( title, { fontSize: `${theme.projTitFontSize}rem`})} );
-        this.debug.add(theme, 'projTitFontWeig').name('title-weight').min(100).max(900).step(100).onChange( () =>{gsap.set( title, { fontWeight: theme.projTitFontWeig})} );
         this.debug.add(theme, 'projTitPosX').name('title-pos-x').min(-300).max(300).step(.1).onChange( () =>{gsap.set( title, {x: theme.projTitPosX})});
         this.debug.add(theme, 'projTitPosY').name('title-pos-y').min(-300).max(300).step(.1).onChange( () =>{gsap.set( title, {y: theme.projTitPosY})});
-
-        this.debug.add(theme, 'projParaFontFam', ['NextSphere', 'NextSphereLight', 'NextSphereExtraLight',]).name('para-font-family').onChange( () =>{gsap.set( para, { fontFamily: theme.projParaFontFam })} ); 
-        this.debug.add(theme, 'projParaFontSize').name('para-font-size').min(0.3).max(12).step(.01).onChange( () =>{gsap.set( para, { fontSize: `${theme.projParaFontSize}rem`})} );
-        this.debug.add(theme, 'projParaFontWeig').name('para-weight').min(100).max(900).step(100).onChange( () =>{gsap.set( para, { fontWeight: theme.projParaFontWeig})} );
-        
-        this.debug.add(theme, 'projIconWidth').name('icon-width').min(0).max(100).step(.1).onChange( () =>{gsap.set(icon, {width: theme.projIconWidth})});
-        this.debug.add(theme, 'projIconHeight').name('icon-height').min(0).max(100).step(.1).onChange( () =>{gsap.set(icon, {height: theme.projIconHeight})});
 
     }
 

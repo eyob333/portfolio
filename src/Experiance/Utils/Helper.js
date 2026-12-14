@@ -1,49 +1,17 @@
-function addDebugC(folder, debugObject, name, element, callback, options = {}) {
-    if (!folder) return;
+import theme from '../../assets/config.json' with { type: 'json' };
 
-    const controller = folder.add(debugObject, name);
-
-    if (options.min !== undefined) controller.min(options.min);
-    if (options.max !== undefined) controller.max(options.max);
-    if (options.step !== undefined) controller.step(options.step);
-
-    controller.onChange((value) => {
-        if (callback && element) {
-            callback(element, value);
-        }
-    });
-
-    return controller;
+function updateConfig(configObj, filename = 'config.json') {
+  const blob = new Blob([JSON.stringify(configObj, null, 2) + '\n'], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
-function addDebugColorC(folder, debugObject, name, element, callback) {
-    if (!folder) return;
-
-    const controller = folder.addColor(debugObject, name);
-
-    controller.onChange((value) => {
-        if (callback && element) {
-            callback(element, value);
-        }
-    });
-
-    return controller;
-}
-
-function addDebugSelectC(folder, debugObject, name, options, element, callback) {
-    if (!folder) return;
-
-    // Passing options as the third argument to folder.add() creates a dropdown
-    const controller = folder.add(debugObject, name, options);
-
-    controller.onChange((value) => {
-        if (callback && element) {
-            callback(element, value);
-        }
-    });
-
-    return controller;
-}
 
 function trackXHover(element, onMove, onLeave) {
   if (!element || typeof onMove !== 'function') return;
@@ -86,4 +54,12 @@ function trackXHover(element, onMove, onLeave) {
     window.removeEventListener('mousemove', handleMouseMove);
   };
 }
-export {trackXHover, addDebugC, addDebugColorC}
+
+function setInstanceH(ele, keyX, keyY, sca=1){
+  gsap.set(ele, { x:keyX, y:keyY, scale:sca  } )
+}
+
+
+
+
+export {trackXHover, updateConfig, setInstanceH}

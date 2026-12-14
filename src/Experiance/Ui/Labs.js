@@ -1,6 +1,5 @@
 import LabsCards from "../../assets/labsCards";
 import "../Styles/Labs.css"
-import { mlSvg } from "../../assets/secIcons";
 
 export default class Labs{
     constructor(root, ui, device, resources){
@@ -35,7 +34,7 @@ export default class Labs{
 
                             <div class="wo-am">
                                 <div class="wo-spacer">
-                                    ${mlSvg}
+
                                 </div>
                             </div>
 
