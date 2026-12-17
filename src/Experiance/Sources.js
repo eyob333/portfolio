@@ -1,6 +1,39 @@
 
 
-export default [
+export default [  
+    //fonts
+    {
+        name: 'Yasb',
+        type: 'font',
+        path: 'fonts/ysabeau-office/YsabeauOffice].woff2'
+    },
+    {
+        name: 'ElmsB',
+        type: 'font',
+        path: 'fonts/Elms_Sans/ElmsSans-Bold.woff2'
+    },
+    {
+        name: 'ElmsM',
+        type: 'font',
+        path: 'fonts/Elms_Sans/ElmsSans-Medium.woff2'
+    },
+    {
+        name: 'UrbanM',
+        type: 'font',
+        path: 'fonts/Urbanist/Urbanist-Medium.woff2'
+    },
+    {
+        name: 'Urban',
+        type: 'font',
+        path: 'fonts/Urbanist/Urbanist-Regular.woff2'
+    },
+       
+    {
+        name: 'Major',
+        type: 'font',
+        path: 'fonts/Major_Mono/MajorMonoDisplay-Regular.woff2'
+    },
+    //models
     {
         name: 'Ship',
         type: 'gltfModel',
@@ -38,36 +71,5 @@ export default [
             ]
      },
 
-     //fonts
-    {
-        name: 'Yasb',
-        type: 'font',
-        path: 'fonts/ysabeau-office/YsabeauOffice].ttf'
-    },
-    {
-        name: 'ElmsB',
-        type: 'font',
-        path: 'fonts/Elms_Sans/ElmsSans-Bold.ttf'
-    },
-    {
-        name: 'ElmsM',
-        type: 'font',
-        path: 'fonts/Elms_Sans/ElmsSans-Medium.ttf'
-    },
-    {
-        name: 'UrbanM',
-        type: 'font',
-        path: 'fonts/Urbanist/Urbanist-Medium.ttf'
-    },
-    {
-        name: 'Urban',
-        type: 'font',
-        path: 'fonts/Urbanist/Urbanist-Regular.ttf'
-    },
-       
-    {
-        name: 'Major',
-        type: 'font',
-        path: 'fonts/Major_Mono/MajorMonoDisplay-Regular.ttf'
-    }
+   
 ]

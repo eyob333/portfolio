@@ -186,4 +186,5 @@ export default class Resources extends EventEmitter{
             this.trigger('ready')
         } 
     }
+    
 }

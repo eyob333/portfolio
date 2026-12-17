@@ -1,4 +1,4 @@
-import theme from '../../assets/config.json' with { type: 'json' };
+import gsap from 'gsap';
 
 function updateConfig(configObj, filename = 'config.json') {
   const blob = new Blob([JSON.stringify(configObj, null, 2) + '\n'], {
@@ -55,8 +55,10 @@ function trackXHover(element, onMove, onLeave) {
   };
 }
 
-function setInstanceH(ele, keyX, keyY, sca=1){
-  gsap.set(ele, { x:keyX, y:keyY, scale:sca  } )
+function setInstanceH(ele, keyX = 0, keyY = 0, sca=-1){
+  
+  let tempS = sca == -1 ? gsap.getProperty(ele, 'scale') : sca;
+  gsap.set(ele, { x:keyX, y:keyY, scale:tempS  } )
 }
 
 

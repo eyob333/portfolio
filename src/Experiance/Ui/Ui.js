@@ -10,7 +10,7 @@ import Contact from "./Contact";
 import Models from "./Models";
 import Underlay from "./Underlay";
 import theme from '../../assets/config.json' with { type: 'json' };
-import { updateConfig } from "../Utils/Helper";
+import { updateConfig, setInstanceH } from "../Utils/Helper";
 
 
 export default class Ui{
@@ -38,7 +38,6 @@ export default class Ui{
 
         let k = this.device.mobile ? 0 : 2;
 
-
         this.cCout = {
             p: this.project.cardCount(), 
             l: this.labs.cardCount().slice(0, -k),
@@ -64,9 +63,7 @@ export default class Ui{
     }
 
 
-    setInstace(){
-
-
+    setDef(){
     }
 
 

@@ -189,7 +189,7 @@ p {
   bottom: 10px;
   width: 271px;
   height: 116px;
-
+  opacity: 0;
   * {
     margin: 0;
   }
@@ -198,7 +198,8 @@ p {
     p {
       color: #dedede;
       font-family: 'ElmsB';
-      font-size: 9.6rem;
+      font-size: 9.3rem;
+      
     }
   }
 
@@ -212,13 +213,17 @@ p {
   transform: translate(-50%, -50%) scale(.57) scaleX(1.17);
   width: 344px;
   height: 96.61px;
-  background-color: #7477737d;
+
+  opacity: 0;
 
   p {
     margin: 0;
     font-family: 'Yasb';
     font-size: 2.375rem;
     color: #BEB2B2;
+    *{
+      opacity: 0;
+    }
   }
 }
 
@@ -227,6 +232,17 @@ p {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(.57) scaleX(1.17);
+  z-index: 4;
+  .line{
+    transform: scaleY(0);
+
+    svg{
+      path{
+              stroke: #ff0000;
+      }
+
+    }
+  }
 }
 
 /*************************************** temp-lines   *******************************/

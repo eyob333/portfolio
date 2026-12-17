@@ -34,10 +34,28 @@ export default class Nav{
             <div class="util"> 
                 <div class="theme">
                     <div class="icons icons-t">
-                       <svg width="255" height="255" viewBox="0 0 255 255" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M131 0.0471115C199.798 1.90131 255 58.2541 255 127.5C255 196.746 199.798 253.099 131 254.953L131 0.0471115Z" fill="#2B323F"/>
-                            <path d="M124 0V254.906C55.2018 253.052 0 196.699 0 127.453C0 58.207 55.2018 1.85419 124 0Z" fill="#F3F0E7"/>
+                        <svg class="light" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M55.5 52H3.5V0M3.5 52L40.2714 15.2286M3.5 52L40.2714 39M3.5 52L17.2429 15.2286" stroke-width="7" stroke="url(#paint0_linear_341_196)"/>
+                            <defs>
+                                <linearGradient id="paint0_linear_341_196" x1="2.75714" y1="53.4857" x2="46.5857" y2="10.7714" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#EBEBEB"/>
+                                    <stop offset="0.474186" stop-color="#C0C0C0"/>
+                                    <stop offset="1" stop-color="#777777"/>
+                                </linearGradient>
+                            </defs>
                         </svg>
+                        <svg  class="dark" width="56" height="57" viewBox="0 0 56 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3.50119 0.564819C3.5004 0.682347 3.5 0.799968 3.5 0.917681C3.5 29.4416 26.7812 52.5648 55.5 52.5648M19.1008 0.917696C19.1003 0.999407 19.1 1.08118 19.1 1.16302C19.1 20.9943 35.3968 37.0707 55.5 37.0707M34.7005 0.917696C34.7002 0.964388 34.7 1.01112 34.7 1.05788C34.7 12.39 44.0125 21.5766 55.5 21.5766M50.3001 0.917696L50.3 0.947736C50.3 3.37605 52.6281 5.34459 55.5 5.34459M55.5 3.50005H52.1571" stroke-width="7" stroke="url(#paint0_linear_341_197)"/>
+                            <defs>
+                                <linearGradient id="paint0_linear_341_197" x1="52.1571" y1="2.39332" x2="14.931" y2="45.0691" gradientUnits="userSpaceOnUse">
+                                    <stop/>
+                                    <stop offset="0.567308" stop-color="#878080"/>
+                                    <stop offset="1" stop-color="#848282"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+
                     </div>
                 </div>
 
